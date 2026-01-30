@@ -65,6 +65,6 @@ export type Message = typeof messages.$inferSelect;
 export type InsertProfile = z.infer<typeof insertProfileSchema>;
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
 
-export type UserProfile = Profile & { email?: string; profileImageUrl?: string };
+export type UserProfile = Profile & { email?: string | null; profileImageUrl?: string | null };
 
 export type AdminUpdateUserRequest = Partial<InsertProfile>;

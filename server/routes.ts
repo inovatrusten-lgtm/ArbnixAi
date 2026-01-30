@@ -24,22 +24,20 @@ export async function registerRoutes(
 
     // If profile doesn't exist, create it (First login)
     if (!profile) {
-      const firstName = req.user.claims.first_name || "User";
-      const lastName = req.user.claims.last_name || "";
-      const fullName = `${firstName} ${lastName}`.trim();
+      const user = req.user.user;
+      const fullName = `${user.firstName || "User"} ${user.lastName || ""}`.trim();
       
-      profile = await storage.createUserProfile({
-        userId,
+      await storage.createUserProfile(userId, {
         fullName,
         referralCode: Math.random().toString(36).substring(2, 10).toUpperCase(),
         role: "user",
-        country: "United States",
+        country: user.country || "United States",
         totalBalance: "0.00",
         availableBalance: "0.00",
         todayProfit: "0.00",
         activeTrades: 0,
         totalPartners: 0,
-      }) as any;
+      });
       
       // Re-fetch to get the joined data (email, image)
       profile = await storage.getUserProfile(userId);
@@ -78,7 +76,7 @@ export async function registerRoutes(
   });
 
   app.patch(api.admin.updateUser.path, adminMiddleware, async (req, res) => {
-    const userId = req.params.id;
+    const userId = req.params.id as string;
     try {
       const updates = api.admin.updateUser.input.parse(req.body);
       const updated = await storage.updateUserProfile(userId, updates);
@@ -107,7 +105,7 @@ export async function registerRoutes(
   });
 
   app.get(api.admin.getThreadMessages.path, adminMiddleware, async (req, res) => {
-    const messages = await storage.getMessages(req.params.userId);
+    const messages = await storage.getMessages(req.params.userId as string);
     res.json(messages);
   });
 

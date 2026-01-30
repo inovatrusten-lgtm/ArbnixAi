@@ -8,7 +8,7 @@ import {
 export interface IStorage {
   // Profiles
   getUserProfile(userId: string): Promise<UserProfile | undefined>;
-  createUserProfile(profile: InsertProfile): Promise<Profile>;
+  createUserProfile(userId: string, profile: InsertProfile): Promise<Profile>;
   updateUserProfile(userId: string, updates: Partial<InsertProfile>): Promise<Profile>;
   getAllUserProfiles(): Promise<UserProfile[]>;
   
@@ -35,8 +35,8 @@ export class DatabaseStorage implements IStorage {
     return result[0];
   }
 
-  async createUserProfile(profile: InsertProfile): Promise<Profile> {
-    const [newProfile] = await db.insert(profiles).values(profile).returning();
+  async createUserProfile(userId: string, profile: InsertProfile): Promise<Profile> {
+    const [newProfile] = await db.insert(profiles).values({ ...profile, userId }).returning();
     return newProfile;
   }
 
