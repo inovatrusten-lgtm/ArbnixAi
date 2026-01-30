@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { useAuth } from '@/hooks/use-auth';
+import { useUserProfile } from '@/hooks/use-user-data';
 import { useLocation } from 'wouter';
 import { 
   useAdminUsers, useAdminUpdateUser, 
@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 export default function AdminPanel() {
-  const { user } = useAuth();
+  const { data: user } = useUserProfile();
   const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState<'users' | 'support' | 'global'>('users');
   const [selectedUser, setSelectedUser] = useState<any>(null);
