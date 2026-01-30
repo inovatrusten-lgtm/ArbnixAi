@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
 
-import LandingPage from "@/pages/LandingPage";
+import AuthPage from "@/pages/AuthPage";
 import Dashboard from "@/pages/Dashboard";
 import ActiveTrades from "@/pages/ActiveTrades";
 import History from "@/pages/History";
@@ -31,7 +31,7 @@ function Router() {
   }
 
   if (!user) {
-    return <LandingPage />;
+    return <AuthPage />;
   }
 
   return (
