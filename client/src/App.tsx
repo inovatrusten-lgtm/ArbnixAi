@@ -8,7 +8,14 @@ import { Loader2 } from "lucide-react";
 
 import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/Dashboard";
+import ActiveTrades from "@/pages/ActiveTrades";
+import History from "@/pages/History";
+import Wallet from "@/pages/Wallet";
+import DailySalary from "@/pages/DailySalary";
+import Transfer from "@/pages/Transfer";
+import Partners from "@/pages/Partners";
 import Support from "@/pages/Support";
+import Settings from "@/pages/Settings";
 import AdminPanel from "@/pages/AdminPanel";
 import NotFound from "@/pages/not-found";
 
@@ -30,17 +37,15 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/active-trades" component={ActiveTrades} />
+      <Route path="/history" component={History} />
+      <Route path="/wallet" component={Wallet} />
+      <Route path="/salary" component={DailySalary} />
+      <Route path="/transfer" component={Transfer} />
+      <Route path="/partners" component={Partners} />
       <Route path="/support" component={Support} />
+      <Route path="/settings" component={Settings} />
       <Route path="/admin" component={AdminPanel} />
-      {/* Placeholder pages for routes that share layout but don't have unique content yet */}
-      <Route path="/active-trades" component={Dashboard} />
-      <Route path="/history" component={Dashboard} />
-      <Route path="/wallet" component={Dashboard} />
-      <Route path="/salary" component={Dashboard} />
-      <Route path="/transfer" component={Dashboard} />
-      <Route path="/partners" component={Dashboard} />
-      <Route path="/settings" component={Dashboard} />
-      
       <Route component={NotFound} />
     </Switch>
   );
