@@ -1,0 +1,8 @@
+{
+  "name": "Arbnix",
+  "description": "High-fidelity arbitrage trading platform clone with admin controls and support chat.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
